@@ -1,5 +1,5 @@
 build:
-	cd source && \
+	cd astro && \
 	npm run build && \
 	mv dist/* ../ && \
 	rm -rf dist
