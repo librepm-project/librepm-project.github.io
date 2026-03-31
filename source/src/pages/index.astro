@@ -1,11 +1,601 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const features = [
+	{
+		icon: '📁',
+		title: 'Project Management',
+		items: [
+			'Create, edit, and delete projects',
+			'Unique project identifiers (e.g. PROJ)',
+			'Default tracker and status per project',
+			'Auto-incrementing issue numbers per project',
+		],
+	},
+	{
+		icon: '🎫',
+		title: 'Issue Tracking',
+		items: [
+			'Auto-generated unique keys (e.g. PROJ-42)',
+			'Summary, description, tracker, status, priority',
+			'Assign reporter and assignee',
+			'Full field-level audit log',
+		],
+	},
+	{
+		icon: '🔗',
+		title: 'Issue Relations & Custom Fields',
+		items: [
+			'Relates to, blocks, implements, duplicates',
+			'Dependency tracking between issues',
+			'Per-project configurable custom issue fields',
+		],
+	},
+	{
+		icon: '🔄',
+		title: 'Workflow & Statuses',
+		items: [
+			'Global statuses with full CRUD',
+			'Per-project status configuration',
+			'Configurable status transitions per tracker',
+		],
+	},
+	{
+		icon: '🏷️',
+		title: 'Trackers & Priorities',
+		items: [
+			'Trackers like Bug, Feature, Task',
+			'Color-coded for visual identification',
+			'Global priority levels assignable to issues',
+		],
+	},
+	{
+		icon: '⏱️',
+		title: 'Time Tracking',
+		items: [
+			'Log time spent per issue',
+			'Entries with comment and date',
+			'Edit and delete work logs',
+			'Audit trail for all time changes',
+		],
+	},
+	{
+		icon: '💬',
+		title: 'Collaboration',
+		items: [
+			'Comments on issues with user attribution',
+			'File attachments on issues and projects',
+			'Metadata tracked (name, MIME type, size)',
+		],
+	},
+	{
+		icon: '🔍',
+		title: 'Saved Filters',
+		items: [
+			'Complex multi-condition filters',
+			'Field-based filtering operators',
+			'Public and private filter visibility',
+		],
+	},
+	{
+		icon: '📋',
+		title: 'Kanban Boards',
+		items: [
+			'Create and manage custom boards',
+			'Kanban-style column view',
+			'Configure column labels, order, and statuses',
+		],
+	},
+	{
+		icon: '📊',
+		title: 'Dashboards',
+		items: [
+			'Per-user and public dashboards',
+			'Widget-based composition',
+			'Configurable widget sizes (1/3, 1/2, full)',
+			'Link widgets to saved filters',
+		],
+	},
+	{
+		icon: '🚀',
+		title: 'Releases',
+		items: [
+			'Create and manage global versions/releases',
+			'Assign releases per project',
+			'Link issues to releases for release planning',
+		],
+	},
+	{
+		icon: '🔔',
+		title: 'Notifications & Real-time',
+		items: [
+			'In-app notifications for issue changes',
+			'Unread notification counter',
+			'WebSocket-based live collaboration',
+		],
+	},
+	{
+		icon: '👤',
+		title: 'User Management & Auth',
+		items: [
+			'Project-level permission management',
+			'JWT-based authentication',
+			'Configurable public registration',
+			'User profile with language preference',
+		],
+	},
+	{
+		icon: '🌐',
+		title: 'Localization',
+		items: [
+			'i18n support via Vue I18n',
+			'Built-in English translations',
+			'Per-user language preference',
+			'Structure ready for multiple languages',
+		],
+	},
+	{
+		icon: '🐳',
+		title: 'Deployment & Operations',
+		items: [
+			'Docker & Docker Compose support',
+			'Go API + Vue + Nginx in a single container',
+			'MySQL/MariaDB with health checks',
+			'Environment variable-based configuration',
+		],
+	},
+];
+
+const techStack = [
+	{ name: 'Go', description: 'Fast, statically typed backend API' },
+	{ name: 'Vue 3', description: 'Reactive, component-driven frontend' },
+	{ name: 'MySQL', description: 'Reliable relational data storage' },
+	{ name: 'Docker', description: 'Containerized for easy deployment' },
+	{ name: 'WebSockets', description: 'Real-time bidirectional communication' },
+	{ name: 'JWT', description: 'Stateless, secure authentication' },
+];
 ---
 
 <Layout>
-	<Welcome />
+	<!-- Nav -->
+	<nav class="nav">
+		<div class="container nav-inner">
+			<span class="logo">LibrePM</span>
+			<a
+				href="https://github.com/librepm-project/librepm"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="btn btn-outline"
+			>
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+					<path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+				</svg>
+				GitHub
+			</a>
+		</div>
+	</nav>
+
+	<!-- Hero -->
+	<header class="hero">
+		<div class="container hero-inner">
+			<div class="badge">Open Source · Self-Hosted · Free</div>
+			<h1 class="hero-title">
+				Project management,<br />without the lock-in.
+			</h1>
+			<p class="hero-sub">
+				LibrePM is an open-source, web-based project management application built with Go, Vue 3, and MySQL.
+				Track issues, manage workflows, collaborate in real time — on your own infrastructure.
+			</p>
+			<div class="hero-note">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+					<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+				</svg>
+				Active development &mdash; not yet recommended for production use.
+			</div>
+			<div class="hero-actions">
+				<a
+					href="https://github.com/librepm-project/librepm"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="btn btn-primary"
+				>
+					View on GitHub
+				</a>
+				<a href="#features" class="btn btn-ghost">Explore features</a>
+			</div>
+		</div>
+	</header>
+
+	<!-- Tech Stack -->
+	<section class="section">
+		<div class="container">
+			<h2 class="section-title">Built with modern technology</h2>
+			<div class="tech-grid">
+				{techStack.map((tech) => (
+					<div class="tech-card">
+						<span class="tech-name">{tech.name}</span>
+						<span class="tech-desc">{tech.description}</span>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Features -->
+	<section class="section" id="features">
+		<div class="container">
+			<h2 class="section-title">Everything you need to ship</h2>
+			<p class="section-sub">A full-featured issue tracker and project management suite, self-hosted and open source.</p>
+			<div class="features-grid">
+				{features.map((feature) => (
+					<div class="feature-card">
+						<div class="feature-icon">{feature.icon}</div>
+						<h3 class="feature-title">{feature.title}</h3>
+						<ul class="feature-list">
+							{feature.items.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA -->
+	<section class="cta-section">
+		<div class="container cta-inner">
+			<h2 class="cta-title">Ready to take control of your projects?</h2>
+			<p class="cta-sub">LibrePM is free, open source, and built to run on your own infrastructure.</p>
+			<a
+				href="https://github.com/librepm-project/librepm"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="btn btn-primary btn-lg"
+			>
+				Get started on GitHub
+			</a>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer class="footer">
+		<div class="container footer-inner">
+			<span class="logo">LibrePM</span>
+			<span class="footer-copy">
+				Released under an open-source license &mdash;
+				<a href="https://github.com/librepm-project/librepm" target="_blank" rel="noopener noreferrer" class="footer-link">github.com/librepm-project/librepm</a>
+			</span>
+		</div>
+	</footer>
 </Layout>
+
+<style>
+	/* Layout */
+	.container {
+		max-width: 1100px;
+		margin: 0 auto;
+		padding: 0 1.5rem;
+	}
+
+	/* Nav */
+	.nav {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		background: #0d1117;
+		border-bottom: 1px solid #21262d;
+	}
+
+	.nav-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 60px;
+	}
+
+	.logo {
+		font-size: 1.2rem;
+		font-weight: 700;
+		color: #f0f6fc;
+		letter-spacing: -0.02em;
+	}
+
+	/* Buttons */
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 1.25rem;
+		border-radius: 8px;
+		font-size: 0.95rem;
+		font-weight: 500;
+		cursor: pointer;
+		transition: all 0.15s ease;
+		border: 1px solid transparent;
+		font-family: inherit;
+	}
+
+	.btn-primary {
+		background: #238636;
+		color: #fff;
+		border-color: #2ea043;
+	}
+
+	.btn-primary:hover {
+		background: #2ea043;
+	}
+
+	.btn-outline {
+		background: transparent;
+		color: #e6edf3;
+		border-color: #30363d;
+	}
+
+	.btn-outline:hover {
+		background: #21262d;
+		border-color: #6e7681;
+	}
+
+	.btn-ghost {
+		background: transparent;
+		color: #8b949e;
+	}
+
+	.btn-ghost:hover {
+		color: #e6edf3;
+	}
+
+	.btn-lg {
+		padding: 0.75rem 2rem;
+		font-size: 1.05rem;
+	}
+
+	/* Hero */
+	.hero {
+		padding: 6rem 0 5rem;
+		text-align: center;
+		background: #0d1117;
+	}
+
+	.hero-inner {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.badge {
+		display: inline-block;
+		padding: 0.3rem 0.9rem;
+		background: #161b22;
+		border: 1px solid #30363d;
+		border-radius: 999px;
+		font-size: 0.8rem;
+		color: #8b949e;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.hero-title {
+		font-size: clamp(2.2rem, 5vw, 3.5rem);
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		color: #f0f6fc;
+		margin: 0;
+	}
+
+	.hero-sub {
+		max-width: 600px;
+		font-size: 1.1rem;
+		color: #8b949e;
+		margin: 0;
+	}
+
+	.hero-note {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.85rem;
+		color: #d29922;
+		background: rgba(210, 153, 34, 0.1);
+		border: 1px solid rgba(210, 153, 34, 0.3);
+		border-radius: 8px;
+		padding: 0.5rem 1rem;
+	}
+
+	.hero-actions {
+		display: flex;
+		gap: 1rem;
+		flex-wrap: wrap;
+		justify-content: center;
+		margin-top: 0.5rem;
+	}
+
+	/* Sections */
+	.section {
+		padding: 5rem 0;
+		border-top: 1px solid #21262d;
+	}
+
+	.section-title {
+		font-size: 1.8rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: #f0f6fc;
+		margin: 0 0 0.75rem;
+		text-align: center;
+	}
+
+	.section-sub {
+		text-align: center;
+		color: #8b949e;
+		font-size: 1rem;
+		margin: 0 auto 3rem;
+		max-width: 520px;
+	}
+
+	/* Tech Stack */
+	.tech-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+		gap: 1rem;
+		margin-top: 2.5rem;
+	}
+
+	.tech-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 1.25rem;
+		background: #161b22;
+		border: 1px solid #21262d;
+		border-radius: 10px;
+		text-align: center;
+		transition: border-color 0.15s;
+	}
+
+	.tech-card:hover {
+		border-color: #388bfd;
+	}
+
+	.tech-name {
+		font-size: 1rem;
+		font-weight: 600;
+		color: #e6edf3;
+	}
+
+	.tech-desc {
+		font-size: 0.8rem;
+		color: #8b949e;
+	}
+
+	/* Features Grid */
+	.features-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: 1.25rem;
+	}
+
+	.feature-card {
+		background: #161b22;
+		border: 1px solid #21262d;
+		border-radius: 12px;
+		padding: 1.5rem;
+		transition: border-color 0.15s, transform 0.15s;
+	}
+
+	.feature-card:hover {
+		border-color: #30363d;
+		transform: translateY(-2px);
+	}
+
+	.feature-icon {
+		font-size: 1.75rem;
+		margin-bottom: 0.75rem;
+		line-height: 1;
+	}
+
+	.feature-title {
+		font-size: 1rem;
+		font-weight: 600;
+		color: #f0f6fc;
+		margin: 0 0 0.75rem;
+	}
+
+	.feature-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+
+	.feature-list li {
+		font-size: 0.875rem;
+		color: #8b949e;
+		padding-left: 1.1rem;
+		position: relative;
+	}
+
+	.feature-list li::before {
+		content: '·';
+		position: absolute;
+		left: 0;
+		color: #388bfd;
+		font-weight: 700;
+	}
+
+	/* CTA */
+	.cta-section {
+		padding: 5rem 0;
+		border-top: 1px solid #21262d;
+		background: linear-gradient(to bottom, #0d1117, #161b22);
+	}
+
+	.cta-inner {
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.cta-title {
+		font-size: 2rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: #f0f6fc;
+		margin: 0;
+	}
+
+	.cta-sub {
+		color: #8b949e;
+		margin: 0;
+	}
+
+	/* Footer */
+	.footer {
+		padding: 2rem 0;
+		border-top: 1px solid #21262d;
+	}
+
+	.footer-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.footer-copy {
+		font-size: 0.85rem;
+		color: #8b949e;
+	}
+
+	.footer-link {
+		color: #388bfd;
+	}
+
+	.footer-link:hover {
+		text-decoration: underline;
+	}
+
+	/* Responsive */
+	@media (max-width: 640px) {
+		.hero {
+			padding: 4rem 0 3rem;
+		}
+
+		.features-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.footer-inner {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+</style>
